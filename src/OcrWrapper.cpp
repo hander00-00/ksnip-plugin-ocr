@@ -50,7 +50,7 @@ QString OcrWrapper::recognizeInner(const QPixmap &pixmap, char * dataPath) const
 
 		pixDestroy(&pix);
 
-		return QString::fromLatin1(recognizedText.data());
+		return QString::fromUtf8(recognizedText.data());
 
 	} else {
 		qCritical("Failed to initialize Tesseract");
