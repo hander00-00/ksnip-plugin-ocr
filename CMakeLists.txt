@@ -20,7 +20,7 @@ include(GNUInstallDirs)
 configure_file(src/BuildConfig.h.in ${CMAKE_CURRENT_BINARY_DIR}/src/BuildConfig.h)
 
 set(QT_MIN_VERSION 5.9.4)
-find_package(Qt6 REQUIRED Widgets)
+find_package(Qt5 REQUIRED Widgets)
 
 include(FeatureSummary)
 
@@ -29,11 +29,11 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 add_subdirectory(src)
 
 if (BUILD_EXAMPLE)
-	add_subdirectory(example)
+	#add_subdirectory(example)
 endif (BUILD_EXAMPLE)
 
 if (BUILD_TESTS)
-	find_package(Qt6 REQUIRED Test)
+	find_package(Qt5 REQUIRED Test)
 	enable_testing()
 	add_subdirectory(tests)
 endif (BUILD_TESTS)
